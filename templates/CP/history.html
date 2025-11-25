@@ -1,0 +1,266 @@
+{% extends 'base.html' %}
+
+{% block hero %}
+{% endblock %}
+
+{% block style %}
+<style>
+    :root {
+        --primary: #ffa101;
+        --dark: #1f2a44;
+        --light-gray: #f5f7fa;
+        --white: #ffffff;
+        --text: #333333;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        color: var(--text);
+        background-color: #ffa10150;
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    .course-info-card {
+        border-radius: 15px;
+        padding: 2.5rem;
+        margin-bottom: 2rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .course-info-card h3 {
+        color: var(--primary);
+        font-weight: 700;
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
+        text-align: center;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .content-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        justify-content: space-between;
+    }
+
+    .form-container {
+        flex: 1;
+        min-width: 300px;
+        background-color: #ffffff80;
+        border-radius: 8px;
+        padding: 2rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .output-container {
+        flex: 1;
+        min-width: 300px;
+        background-color: #ffffff80;
+        border-radius: 8px;
+        padding: 2rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        font-weight: 500;
+        font-size: 1rem;
+        color: var(--text);
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+
+    .form-control {
+        border: 1px solid #e9ecef;
+        border-radius: 8px;
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+        transition: border-color 0.3s ease;
+    }
+
+    .form-control:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 8px rgba(255, 161, 1, 0.2);
+        outline: none;
+    }
+
+    .btn-primary {
+        background-color: var(--white);
+        border: none;
+        padding: 0.75rem 2rem;
+        font-size: 1.1rem;
+        font-weight: 500;
+        border-radius: 8px;
+        color: var(--primary);
+        transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .btn-primary:hover {
+        background-color: rgb(230, 230, 230);
+        transform: translateY(-2px);
+        color: var(--primary);
+    }
+
+    .btn-outline-danger {
+        border: 1px solid #dc3545;
+        color: #dc3545;
+        font-weight: 500;
+        border-radius: 8px;
+        padding: 0.75rem 2rem;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .btn-outline-danger:hover {
+        background-color: #dc3545;
+        color: var(--white);
+        transform: translateY(-2px);
+    }
+
+    .output-container h4 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--primary);
+    }
+
+    #outtit {
+        font-size: 1.1rem;
+        color: #666;
+        margin-bottom: 1rem;
+        text-align: center;
+    }
+
+    .breadcrumb {
+        background-color: var(--white);
+        padding: 0.75rem;
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .breadcrumb-item a {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .breadcrumb-item a:hover {
+        color: #d88901;
+        text-decoration: underline;
+    }
+
+    .list-group-item {
+        background-color: var(--white);
+        border: none;
+        border-radius: 8px;
+        padding: 1rem;
+        margin-bottom: 0.75rem;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease;
+    }
+
+    .list-group-item:hover {
+        transform: translateY(-2px);
+    }
+
+    .list-group-item a {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .list-group-item a:hover {
+        text-decoration: underline;
+    }
+
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .table th,
+    .table td {
+        min-width: 100px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    @media (max-width: 768px) {
+        .course-info-card {
+            padding: 1.5rem;
+        }
+
+        .form-container, .output-container {
+            min-width: 100%;
+            padding: 1.5rem;
+        }
+
+        .content-row {
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .item-center {
+            padding: 1rem;
+        }
+
+        .table th,
+        .table td {
+            font-size: 0.75rem;
+            padding: 0.5rem 0.75rem;
+            min-width: 80px;
+            white-space: normal; /* Allow text wrapping */
+            max-width: none;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block main %}
+<div class="container" style="max-width: 100%;">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'index' %}"><i class="fas fa-home"></i></a></li>
+            <li class="breadcrumb-item"><a href="{% url 'cp' %}">Profes Pro</a></li>
+            <li class="breadcrumb-item active"><a style="color: var(--primary); font-size: 15px; padding: 2px;" href="{% url 'cp_history' %}">Records</a></li>
+        </ol>
+    </nav>
+</div>
+
+<div class="container item-center">
+    {% if records %}
+    <div class="table-responsive">
+        <table id="records" class="table table-striped table-bordered">
+            <thead>
+                <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Subject</th>
+                    <th scope="col">Branch</th>
+                    <th scope="col">Links</th>
+                    <th scope="col">Created</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in records %}
+                <tr>
+                    <th scope="row">CP{{i.id}}</th>
+                    <td>{{i.subject}}</td>
+                    <td>{{i.sbranch}}</td>
+                    <td><a href="{% url 'cp_record' i.id %}" class="view">View All</a></td>
+                    <td>{{i.created}}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <h2>No Records Found</h2>
+    {% endif %}
+</div>
+{% endblock %}

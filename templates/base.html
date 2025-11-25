@@ -1,0 +1,681 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CloudPlusAI{% endblock %}</title>
+    <link rel="shortcut icon" href="/media/Users/profiles/logo.png" type="image/x-icon">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/d929d31a20.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1/dist/face-api.js"></script>
+    <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+    <link href="https://cdn.datatables.net/1.11.5/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/2.0.0/css/buttons.dataTables.min.css">
+    <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.11.5/js/dataTables.bootstrap5.min.js"></script>
+    <link href="https://cdn.datatables.net/responsive/2.2.9/css/responsive.bootstrap5.min.css" rel="stylesheet">
+    <script src="https://cdn.datatables.net/responsive/2.2.9/js/dataTables.responsive.min.js"></script>
+    <script src="https://cdn.datatables.net/responsive/2.2.9/js/responsive.bootstrap5.min.js"></script>
+
+    <style>
+        :root {
+            --primary: #ffa101;
+            --dark: #1f2a44;
+            --light-gray: #f5f7fa;
+            --white: #ffffff;
+            --text: #333333;
+            --transition: all 0.3s ease;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background-color: var(--light-gray);
+            margin: 0;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            background-color: var(--white);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-brand img {
+            width: 64px;
+            margin-right: 0.5rem;
+        }
+
+        .navbar-brand:hover {
+            color: #d88901;
+        }
+
+        .nav-link {
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .profile-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+        }
+
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        .dropdown-item {
+            font-weight: 500;
+            padding: 0.75rem 1.5rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .dropdown-item:hover {
+            background-color: var(--light-gray);
+            color: var(--primary);
+        }
+
+        .navbar-nav {
+            align-items: center;
+        }
+
+        .nav-item.dropdown {
+            margin-left: 1rem;
+        }
+
+        .services-menu {
+            display: flex;
+            align-items: center;
+        }
+
+        .services-menu .nav-link {
+            margin-right: 1rem;
+        }
+
+        .services-dropdown {
+            display: none;
+        }
+
+        main {
+            flex: 1 0 auto;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2rem;
+            background-color: #ffa10150;
+            box-sizing: border-box;
+            flex-grow: 1;
+        }
+
+        .alert {
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .alert-danger, .alert-warning {
+            font-weight: 500;
+        }
+
+        .table-section {
+            background-color: #ffffff10;
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .table-section h3 {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.582);
+        }
+
+        .table th,
+        .table td {
+            padding: 0.9rem 1rem;
+            text-align: left;
+            vertical-align: middle;
+            min-width: 100%; /* Minimum width for readability */
+        }
+
+        .table th {
+            background-color: #ffa10120;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .table td {
+            background-color: #ffa10120;
+            border-bottom: 1px solid #e9ecef;
+            font-size: 0.9rem;
+            color: var(--text);
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table tbody tr {
+            background-color: white;
+            transition: var(--transition);
+        }
+
+        .table tbody tr:hover {
+            background-color: var(--light-gray);
+            transform: translateY(-2px);
+        }
+
+        .table a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .table a:hover {
+            color: #d88901;
+            text-decoration: underline;
+        }
+
+        .item-center {
+            background: none;
+            max-width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 10px;
+            width: 100%;
+        }
+
+        .item-center h3 {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .item-center i {
+            font-size: 1rem;
+            color: var(--primary);
+        }
+
+        .item-center a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .item-center a:hover {
+            text-decoration: underline;
+        }
+
+        .sub-btn {
+            background-color: var(--white);
+            border: none;
+            padding: 0.75rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 500;
+            border-radius: 8px;
+            color: var(--primary);
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .sub-btn:hover {
+            background-color: rgb(230, 230, 230);
+            transform: translateY(-2px);
+            color: var(--primary);
+        }
+
+        .btn-copy {
+            background: none;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            border-radius: 6px;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .btn-copy:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-outline-danger {
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .footer {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 2rem 0;
+            text-align: center;
+            flex-shrink: 0;
+            width: 100%;
+        }
+
+        .footer p {
+            margin: 0;
+            font-weight: 500;
+        }
+
+        #records_wrapper {
+            background: none;
+            padding: 1.5rem;
+            border-radius: 15px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        #recordsindex2_wrapper {
+            background: #ffffff80;
+            padding: 1.5rem;
+            border-radius: 8px;
+            width: 80%;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .dt-button {
+            background-color: var(--primary) !important;
+            color: var(--white) !important;
+            border: none !important;
+            border-radius: 25px !important;
+            padding: 0.5rem 1rem !important;
+            margin: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .dt-button:hover {
+            background-color: #d88901 !important;
+            transform: scale(1.08);
+            box-shadow: 0 4px 12px rgba(255, 161, 1, 0.3);
+        }
+
+        .page-link {
+            color: var(--primary) !important;
+        }
+
+        .pagination .page-item.active .page-link {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: var(--white) !important;
+        }
+
+        .hero {
+            background-color: #ffa201;
+            padding: 1rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: black;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #fff;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .item-center {
+                padding: 1rem;
+            }
+
+            .navbar-brand {
+                font-size: 1.25rem;
+            }
+
+            .navbar-nav {
+                text-align: center;
+            }
+
+            .nav-item.dropdown {
+                margin-left: 0;
+            }
+
+            .services-menu {
+                display: none;
+            }
+
+            .services-dropdown {
+                display: block;
+            }
+
+            .table-section {
+                padding: 1.5rem;
+            }
+
+            .table th,
+            .table td {
+                font-size: 0.75rem;
+                padding: 0.5rem 0.75rem;
+                min-width: 80%; /* Smaller minimum width for mobile */
+            }
+
+            /* Allow text wrapping for better fit */
+            .table td {
+                white-space: normal;
+                max-width: none;
+            }
+
+            #records_wrapper {
+                padding: 1rem;
+                width: 100%;
+            }
+
+            #recordsindex2_wrapper {
+                padding: 1rem;
+                width: 100%;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .services-menu {
+                display: flex;
+            }
+
+            .services-dropdown {
+                display: none;
+            }
+            
+        }
+    </style>
+    {% block style %}{% endblock %}
+</head>
+<body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'index' %}">
+                <img src="/media/Users/profiles/logo.png" alt="CloudPlusAI Logo">
+                CloudplusAI
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    {% if user.is_superuser or profile.is_admin %}
+                    <li class="nav-item dropdown services-menu">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-users-cog me-2"></i>Admin
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{% url 'load_student' %}"><i class="fas fa-user-cog me-2"></i>Load Student</a></li>
+                            <li><a class="dropdown-item" href="{% url 'my_students' %}"><i class="fas fa-users me-2"></i>View Students</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="{% url 'load_staffs' %}"><i class="fas fa-users me-2"></i>Load Staff</a></li>
+                            <li><a class="dropdown-item" href="{% url 'my_staffs' %}"><i class="fas fa-users me-2"></i>View Staffs</a></li>
+                        </ul>
+                    </li>
+                    {% endif %}
+                    {% if user.is_staff and profile.is_admin %}
+                    <li class="nav-item services-menu">
+                        <a class="nav-link" href="{% url 'college_form' %}"><i class="fas fa-plus-circle me-2"></i>Create a new EdBud</a>
+                    </li>
+                    {% endif %}
+                    {% if user.is_staff or user.is_superuser %}
+                    <li class="nav-item services-menu">
+                        <a class="nav-link" href="{% url 'cp' %}"><i class="fas fa-chalkboard-teacher me-2"></i>Profes Pro</a>
+                    </li>
+                    <li class="nav-item services-menu">
+                        <a class="nav-link" href="{% url 'feed360' %}"><i class="fas fa-sync-alt me-2"></i>Feed 360°</a>
+                    </li>
+                    {% else %}
+                    <li class="nav-item services-menu">
+                        <a class="nav-link" href="{% url 'cg' %}"><i class="fas fa-route me-2"></i>Path Pilot</a>
+                    </li>
+                    <li class="nav-item services-menu">
+                        <a class="nav-link" href="{% url 'linkedin' %}"><i class="fab fa-linkedin me-2"></i>LinkedIn</a>
+                    </li>
+                    <li class="nav-item services-menu">
+                        <a class="nav-link" href="{% url 'rb' %}"><i class="fas fa-file-alt me-2"></i>Resume Builder</a>
+                    </li>
+                    {% endif %}
+                    <li class="nav-item services-menu">
+                        <a class="nav-link" href="{% url 'ats' %}"><i class="fas fa-tasks me-2"></i>ATS</a>
+                    </li>
+                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <img src="{{ profile.profile.url }}" class="profile-img" alt="Profile">
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{% url 'my_profile' %}"><i class="fas fa-user-graduate me-2"></i>My Profile</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <form action="{% url 'logout' %}" method="post">
+                                    {% csrf_token %}
+                                    <button class="dropdown-item" type="submit"><i class="fas fa-door-open me-2"></i>Logout</button>
+                                </form>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    {% block hero %}
+    <section class="hero">
+        <div class="container">
+            <h1>Empower Your Future with CloudplusAI</h1>
+            <p>Discover cutting-edge tools for education, recruitment, and social media content creation.</p>
+        </div>
+    </section>
+    {% endblock %}
+
+    <div class="container">
+        {% if messages %}
+        {% for i in messages %}
+        <div class="alert alert-{{i.tags}}">{{i}}</div>
+        {% endfor %}
+        {% endif %}
+    </div>
+
+    {% if not profile.check_credit %}
+    <div class="container">
+        <div class="alert alert-danger">Your Credit Balance is {{profile.balance_credit}}</div>
+        <div class="alert alert-warning">Please contact <a href="mailto:{{profile.college.user.email}}">{{profile.college.user.email}}</a></div>
+    </div>
+    {% endif %}
+
+    {% if not profile.is_completed and complete_triger %}
+    <div class="container item-center">
+        <h3>Complete Your Profile!</h3>
+        <i class="far fa-id-badge"></i>
+        <a href="{% url 'edit_profile' %}">Update Now</a>
+    </div>
+    {% else %}
+    <main>{% block main %}{% endblock %}</main>
+    {% endif %}
+
+    <footer class="footer">
+        <div class="container">
+            <p>© CloudplusAI {% if version %}v{{version}}{% else %}v1{% endif %}. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.11.5/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.68/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.68/vfs_fonts.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.0.0/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.0.0/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.0.0/js/buttons.print.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.0.0/js/buttons.colVis.min.js"></script>
+
+    <script>
+        // Debounce function to limit resize event frequency
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        $(document).ready(function () {
+            // Initialize DataTable for #records
+            var table = $("#records").DataTable({
+                paging: true,
+                searching: true,
+                ordering: true,
+                info: true,
+                responsive: true,
+                autoWidth: false, // Disable auto-width for fluid resizing
+                pageLength: 10,
+                dom: 'Bfrtip',
+                buttons: ['copy', 'excel', 'pdf', 'print'],
+                lengthMenu: [5, 10, 15, 25, 50],
+                columnDefs: [
+                    { responsivePriority: 1, targets: 0 }, // ID
+                    { responsivePriority: 2, targets: 1 }, // Subject
+                    { responsivePriority: 3, targets: 2 }, // Branch
+                    { responsivePriority: 4, targets: 3 }, // Links
+                    { responsivePriority: 5, targets: 4 }  // Created
+                ],
+                language: {
+                    processing: "Processing...",
+                    search: "Search:",
+                    lengthMenu: "Show _MENU_ entries",
+                    info: "Showing _START_ to _END_ of _TOTAL_ entries",
+                    infoEmpty: "Showing 0 to 0 of 0 entries",
+                    infoFiltered: "(filtered from _MAX_ total entries)",
+                    infoPostFix: "",
+                    loadingRecords: "Loading...",
+                    zeroRecords: "No matching records found",
+                    emptyTable: "No data available in table",
+                    paginate: {
+                        first: "First",
+                        previous: "Previous",
+                        next: "Next",
+                        last: "Last"
+                    },
+                    aria: {
+                        sortAscending: ": activate to sort column ascending",
+                        sortDescending: ": activate to sort column descending"
+                    }
+                }
+            });
+
+            // Initialize other tables
+            ["recordsindex", "recordsindex2", "recordsindex3", "recordsindex4"].forEach(function(id) {
+                var otherTable = $("#" + id).DataTable({
+                    paging: true,
+                    searching: true,
+                    ordering: true,
+                    info: true,
+                    responsive: true,
+                    autoWidth: true,
+                    lengthMenu: [5, 10, 15],
+                    language: {
+                        processing: "Processing...",
+                        search: "Search:",
+                        lengthMenu: "Show _MENU_ entries",
+                        info: "Showing _START_ to _END_ of _TOTAL_ entries",
+                        infoEmpty: "Showing 0 to 0 of 0 entries",
+                        infoFiltered: "(filtered from _MAX_ total entries)",
+                        infoPostFix: "",
+                        loadingRecords: "Loading...",
+                        zeroRecords: "No matching records found",
+                        emptyTable: "No data available in table",
+                        paginate: {
+                            first: "First",
+                            previous: "Previous",
+                            next: "Next",
+                            last: "Last"
+                        },
+                        aria: {
+                            sortAscending: ": activate to sort column ascending",
+                            sortDescending: ": activate to sort column descending"
+                        }
+                    }
+                });
+            });
+
+            // Debounced resize handler
+            const handleResize = debounce(function() {
+                // Adjust all DataTables
+                $.fn.dataTable.tables({ visible: true, api: true }).forEach(function(dt) {
+                    dt.columns.adjust().responsive.recalc();
+                });
+            }, 100);
+
+            // Attach resize event
+            $(window).on('resize', handleResize);
+        });
+    </script>
+    {% block script %}{% endblock %}
+</body>
+</html>

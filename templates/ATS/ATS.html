@@ -1,0 +1,433 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %} ATS {% endblock %}
+{% block hero %}
+{% endblock %}
+{% block main %}
+{% block style %}
+<style>
+    :root {
+        --primary: #ffa101;
+        --dark: #1f2a44;
+        --light-gray: #f5f7fa;
+        --white: #ffffff;
+        --text: #333333;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        color: var(--text);
+        background-color: #ffa10150;
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    .navbar {
+        background-color: var(--white);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        padding: 1rem 0;
+    }
+
+    .navbar-brand {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+    }
+
+    
+
+    .navbar-brand:hover {
+        color: #d88901;
+    }
+
+    .nav-link {
+        color: var(--text);
+        font-weight: 500;
+        transition: color 0.3s ease;
+    }
+
+    .nav-link:hover {
+        color: var(--primary);
+    }
+
+    .profile-img {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 2px solid var(--primary);
+    }
+
+    .dropdown-menu {
+        border: none;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+    }
+
+    .dropdown-item {
+        font-weight: 500;
+        padding: 0.75rem 1.5rem;
+        transition: background-color 0.3s ease;
+    }
+
+    .dropdown-item:hover {
+        background-color: var(--light-gray);
+        color: var(--primary);
+    }
+
+    .navbar-nav {
+        align-items: center;
+    }
+
+    .nav-item.dropdown {
+        margin-left: 1rem;
+    }
+
+    .services-menu {
+        display: flex;
+        align-items: center;
+    }
+
+    .services-menu .nav-link {
+        margin-right: 1rem;
+    }
+
+    .services-dropdown {
+        display: none;
+    }
+
+    .main-content {
+        padding: 2rem;
+    }
+
+    .course-info-card {
+        border-radius: 15px;
+        padding: 2.5rem;
+        margin-bottom: 2rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .course-info-card h3 {
+        color: var(--primary);
+        font-weight: 700;
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
+        text-align: center;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .content-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        justify-content: space-between;
+    }
+
+    .form-container {
+        flex: 1;
+        min-width: 300px;
+        background-color: #ffffff80;
+        border-radius: 8px;
+        padding: 2rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .output-container {
+        flex: 1;
+        min-width: 300px;
+        background-color: #ffffff80;
+        border-radius: 8px;
+        padding: 2rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        font-weight: 500;
+        color: var(--text);
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+
+    .form-control {
+        border: 1px solid #e9ecef;
+        border-radius: 8px;
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+        transition: border-color 0.3s ease;
+    }
+
+    .form-control:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 8px rgba(255, 161, 1, 0.2);
+        outline: none;
+    }
+
+    .btn-primary {
+        background-color: var(--white);
+        border: none;
+        padding: 0.75rem 2rem;
+        font-size: 1.1rem;
+        font-weight: 500;
+        border-radius: 8px;
+        color: var(--primary);
+        transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .btn-primary:hover {
+        background-color: rgb(230, 230, 230);
+        transform: translateY(-2px);
+        color: var(--primary);
+    }
+
+    .btn-outline-danger {
+        border: 1px solid #dc3545;
+        color: #dc3545;
+        font-weight: 500;
+        border-radius: 8px;
+        padding: 0.75rem 2rem;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .btn-outline-danger:hover {
+        background-color: #dc3545;
+        color: var(--white);
+        transform: translateY(-2px);
+    }
+
+    .output-container h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--primary);
+    }
+
+    #outtit {
+        font-size: 1.1rem;
+        color: #666;
+        margin-bottom: 1rem;
+        text-align: center;
+    }
+
+    .breadcrumb {
+        background-color: var(--white);
+        padding: 0.75rem;
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .breadcrumb-item a {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .breadcrumb-item a:hover {
+        color: #d88901;
+        text-decoration: underline;
+    }
+
+    .toast {
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .toast-header {
+        background-color: var(--white);
+        border-bottom: 1px solid #e9ecef;
+    }
+
+    @media (max-width: 768px) {
+        .main-content {
+            padding: 1.5rem;
+        }
+
+        .course-info-card {
+            padding: 1.5rem;
+        }
+
+        .form-container, .output-container {
+            min-width: 100%;
+            padding: 1.5rem;
+        }
+
+        .content-row {
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .navbar-brand {
+            font-size: 1.25rem;
+        }
+
+        .navbar-nav {
+            text-align: center;
+        }
+
+        .nav-item.dropdown {
+            margin-left: 0;
+        }
+
+        .services-menu {
+            display: none;
+        }
+
+        .services-dropdown {
+            display: block;
+        }
+    }
+
+    @media (min-width: 769px) {
+        .services-menu {
+            display: flex;
+        }
+
+        .services-dropdown {
+            display: none;
+        }
+    }
+    /* Progress Circle */
+        .progress-circle {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            margin: 1rem auto;
+        }
+
+        .progress-circle svg {
+            transform: rotate(-90deg);
+        }
+
+        .progress-circle circle {
+            fill: none;
+            stroke-width: 10;
+            stroke-linecap: round;
+        }
+
+        .progress-circle .bg {
+            stroke: white;
+        }
+
+        .progress-circle .progress {
+            stroke: var(--primary);
+            stroke-dasharray: 283;
+            stroke-dashoffset: 283;
+            transition: stroke-dashoffset 1s ease;
+        }
+
+        .progress-circle span {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        /* Course Info Card */
+        .course-info-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            box-shadow: var(--neumorph-shadow);
+            transition: var(--transition);
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .course-info-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .course-info-card h3 {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+        #desc-title{
+            font-size : 1.7rem;
+            text-align: center;
+        }
+</style>
+{% endblock %}
+<div class="co">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'index' %}"><i class="fas fa-home"></i></a></li>
+            <li class="breadcrumb-item active"><a href="{% url 'ats' %}"><i class="fas fa-briefcase" style="color: var(--primary); font-size: 15px; padding: 2px;"></i> ATS</a></li>
+        </ol>
+    </nav>
+
+    <div class="course-info-card">
+        <h3>Application Tracking System</h3>
+        <div class=" content-row">
+            <div class="form-container">
+                <form action="POST" id="ats_form" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="file">Choose a PDF or DOCX file:</label>
+                        <input type="file" class="form-control" id="file" name="file" required accept=".pdf,.docx" />
+                    </div>
+                    <div class="form-group">
+                        <label for="jd">Job Description</label>
+                        <textarea name="jd" id="jd" cols="30" required class="form-control" placeholder="Job Description" rows="10"></textarea>
+                    </div>
+                    <div class="d-flex justify-content-center gap-3">
+                        <button class="btn btn-primary" id="submit" type="submit">Check</button>
+                        <button type="reset" class="btn btn-outline-danger">Reset</button>
+                    </div>
+                </form>
+            </div>
+            <div class="output-container">
+                <p id="outtit">Resume Evaluation Results</p>
+                <div class="progress-circle" id="rating-circle">
+                    <svg width="100" height="100">
+                        <circle class="bg" cx="50" cy="50" r="45"></circle>
+                        <circle class="progress" cx="50" cy="50" r="45" id="progress-arc"></circle>
+                    </svg>
+                    <span id="rating-text">0/10</span>
+                </div>
+                <div class="form-group">
+                    <label for="feedback">Feedback:</label>
+                    <textarea name="feedback" disabled id="feedback" cols="50" rows="5" placeholder="Feedback" class="form-control"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="tips">Tips:</label>
+                    <p id="tips">The tips goes here...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="output-container" id="desc" aria-labelledby="desc-title">
+        <h3 id="desc-title">Description</h3>
+        <p itemprop="description">Upload your resume and job description to receive a comprehensive AI-powered evaluation, including a compatibility score, detailed feedback, and personalized tips to optimize your application.</p>
+    </section>
+
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+        <div id="liveToast" class="toast hide" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <img src="https://www.mjvinnovation.com/wp-content/uploads/2021/07/mjv_blogpost_redes_neurais_ilustracao_cerebro-01-1024x1020.png" style="width: 15px;" class="rounded me-2" alt="Neuraa">
+                <strong class="me-auto">Notification</strong>
+                <small>now</small>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body" id="toast_message"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
